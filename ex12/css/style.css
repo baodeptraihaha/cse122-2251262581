@@ -1,7 +1,140 @@
-/* Căn trang và tạo bố cục nền cho toàn bộ trang */
-body {
-    margin: 0;
-    min-height: 100vh;
+* {
     box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px;
+    background-color: #e8eef5;
+    background-image: url("../Anh/Bai12/Nen.gif");
+    background-repeat: repeat;
+    color: #263238;
     font-family: Arial, sans-serif;
+}
+
+.khung-bai {
+    width: min(100%, 420px);
+    padding: 28px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 12px 32px rgb(15 23 42 / 20%);
+}
+
+.to-lich {
+    overflow: hidden;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    text-align: center;
+}
+
+.nam {
+    padding-top: 13px;
+    color: #C62828;
+    font-size: 14px;
+}
+
+.thang {
+    margin-top: 3px;
+    color: #1565C0;
+    font-size: 18px;
+}
+
+.ngay {
+    margin: 2px 0;
+    color: #C62828;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.thu {
+    padding: 2px 0 14px;
+    color: #1565C0;
+    font-size: 18px;
+}
+
+.chao {
+    margin: 16px 0;
+    color: #C62828;
+    font-size: 17px;
+    font-style: italic;
+    text-align: center;
+}
+
+#form-lich {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    border: 2px solid #1565C0;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.truong-ngay {
+    display: flex;
+    flex: 1 1 72px;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.truong-ngay label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.truong-ngay input {
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font: inherit;
+}
+
+#form-lich button {
+    min-height: 38px;
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 5px;
+    background: #1565C0;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#form-lich button:hover {
+    background: #0d4f9c;
+}
+
+.loi {
+    flex-basis: 100%;
+    margin: 0;
+    color: #b91c1c;
+    font-size: 13px;
+    text-align: center;
+}
+
+.loi:empty {
+    display: none;
+}
+
+@media (max-width: 420px) {
+    .khung-bai {
+        padding: 20px;
+    }
+
+    #form-lich {
+        padding: 12px;
+    }
 }
