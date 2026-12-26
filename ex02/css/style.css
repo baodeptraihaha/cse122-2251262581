@@ -1,0 +1,51 @@
+/* Căn trang và tạo bố cục nền cho toàn bộ trang */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px;
+    box-sizing: border-box;
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* Khung chứa giới thiệu tour du lịch */
+.tour-container {
+    box-sizing: border-box;
+    width: 820px;
+    max-width: calc(100% - 32px);
+    padding: 28px 36px;
+    color: #FFFFFF;
+    background: linear-gradient(160deg, #C9A227, #A8861B);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Tiêu đề trang */
+h1 {
+    margin: 0 0 18px;
+    color: #FFFFFF;
+    font-size: 26px;
+    text-align: center;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Hình ảnh Vạn Lý Trường Thành nổi bên phải */
+.tour-container img {
+    float: right;
+    width: 260px;
+    max-width: 45%;
+    height: auto;
+    margin: 0 0 14px 18px;
+    border: 3px solid rgba(255, 255, 255, 0.85);
+    border-radius: 4px;
+}
+
+/* Các đoạn mô tả nội dung tour */
+.tour-container p {
+    margin: 0 0 16px;
+    color: #FFFFFF;
+    text-align: justify;
+    line-height: 1.75;
+}
