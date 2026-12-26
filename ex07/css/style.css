@@ -1,7 +1,110 @@
-/* Căn trang và tạo bố cục nền cho toàn bộ trang */
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
-    box-sizing: border-box;
+    padding: 32px 16px;
+    background: #f4f4f4;
+    color: #222;
     font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.promotion-page {
+    width: 860px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.promotion-page h1 {
+    margin: 0;
+    padding: 14px;
+    background: #C8102E;
+    color: #FFFFFF;
+    font-size: 24px;
+    text-align: center;
+}
+
+.promotion-subtitle {
+    margin: 0;
+    padding: 7px;
+    background: #FBE3E8;
+    color: #C8102E;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.promotion-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    gap: 22px;
+    padding: 22px;
+}
+
+.promotion-content::before {
+    grid-column: 2;
+    grid-row: 1;
+    background: #E0E0E0;
+    content: "";
+}
+
+.promotion-left {
+    grid-column: 1;
+}
+
+.promotion-right {
+    grid-column: 3;
+}
+
+.promotion-column h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.promotion-column p {
+    margin: 0 0 14px;
+}
+
+.product-image {
+    float: right;
+    width: 180px;
+    max-width: 55%;
+    height: auto;
+    margin: 0 0 10px 16px;
+}
+
+.promotion-right ul {
+    margin: 0;
+    padding-left: 22px;
+    list-style-type: square;
+}
+
+.promotion-right li {
+    margin-bottom: 14px;
+}
+
+@media (max-width: 640px) {
+    .promotion-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .promotion-content::before {
+        display: none;
+    }
+
+    .promotion-left,
+    .promotion-right {
+        grid-column: 1;
+    }
+
+    .promotion-right {
+        padding-top: 18px;
+        border-top: 1px solid #E0E0E0;
+    }
 }
