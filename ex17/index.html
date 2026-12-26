@@ -3,12 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài 17</title>
+    <title>Đăng ký tài khoản</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main>
-        <h1>BÀI 17</h1>
+    <main class="khung-trang">
+        <form class="the-dk" id="form-dang-ky" novalidate>
+            <header>
+                <h1>Đăng ký tài khoản</h1>
+                <p>Điền thông tin bên dưới để tạo tài khoản mới.</p>
+            </header>
+
+            <div class="truong">
+                <label for="ho-ten">Họ và tên</label>
+                <input id="ho-ten" name="ho-ten" type="text" autocomplete="name" aria-describedby="tb-ho-ten">
+                <div class="tb" id="tb-ho-ten" aria-live="polite"></div>
+            </div>
+
+            <div class="truong">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" aria-describedby="tb-email">
+                <div class="tb" id="tb-email" aria-live="polite"></div>
+            </div>
+
+            <div class="truong">
+                <label for="mat-khau">Mật khẩu</label>
+                <input id="mat-khau" name="mat-khau" type="password" autocomplete="new-password" aria-describedby="tb-mat-khau">
+                <div class="tb" id="tb-mat-khau" aria-live="polite"></div>
+            </div>
+
+            <div class="truong">
+                <label for="xac-nhan">Xác nhận mật khẩu</label>
+                <input id="xac-nhan" name="xac-nhan" type="password" autocomplete="new-password" aria-describedby="tb-xac-nhan">
+                <div class="tb" id="tb-xac-nhan" aria-live="polite"></div>
+            </div>
+
+            <button type="submit">Đăng ký</button>
+            <p class="thong-bao-form" id="thong-bao-form" role="status" aria-live="polite"></p>
+        </form>
     </main>
+    <script src="js/script.js"></script>
 </body>
 </html>
