@@ -3,12 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài 10</title>
+    <title>Liên hệ với chúng tôi</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main>
-        <h1>BÀI 10</h1>
+    <main class="trang-lien-he">
+        <article class="the-form">
+            <header>
+                <h1>Liên hệ với chúng tôi</h1>
+                <p>Vui lòng điền thông tin bên dưới, chúng tôi sẽ phản hồi trong 24 giờ.</p>
+            </header>
+
+            <form>
+                <div class="dong-2-cot">
+                    <div class="truong-nhap">
+                        <label for="ho-ten">Họ và tên</label>
+                        <input id="ho-ten" name="ho-ten" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="truong-nhap">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required>
+                    </div>
+                </div>
+
+                <div class="dong-2-cot">
+                    <div class="truong-nhap">
+                        <label for="dien-thoai">Số điện thoại</label>
+                        <input id="dien-thoai" name="dien-thoai" type="tel" autocomplete="tel">
+                    </div>
+                    <div class="truong-nhap">
+                        <label for="chu-de">Chủ đề</label>
+                        <select id="chu-de" name="chu-de">
+                            <option value="">Chọn chủ đề</option>
+                            <option value="khoa-hoc">Hỏi về khoá học</option>
+                            <option value="ho-tro">Hỗ trợ kỹ thuật</option>
+                            <option value="khac">Khác</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="truong-nhap truong-noi-dung">
+                    <label for="noi-dung">Nội dung</label>
+                    <textarea id="noi-dung" name="noi-dung" rows="4" required></textarea>
+                </div>
+
+                <div class="dong-dong-y">
+                    <input id="dong-y" name="dong-y" type="checkbox">
+                    <label for="dong-y">Tôi đồng ý nhận email phản hồi.</label>
+                </div>
+
+                <div class="cac-nut">
+                    <button class="nut-gui" type="submit">Gửi liên hệ</button>
+                    <button class="nut-xoa" type="reset">Nhập lại</button>
+                </div>
+            </form>
+        </article>
     </main>
 </body>
 </html>
