@@ -1,0 +1,59 @@
+/* Căn trang và tạo bố cục nền cho toàn bộ trang */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    font-family: "Times New Roman", serif;
+}
+
+/* Khung chứa bài thơ */
+.poem-container {
+    box-sizing: border-box;
+    width: 640px;
+    max-width: calc(100% - 32px);
+    padding: 24px;
+    text-align: center;
+    background: #FFFDE7;
+    border: 1px solid #9E9E9E;
+}
+
+/* Tiêu đề bài thơ */
+h1 {
+    margin: 0 0 20px;
+    padding: 6px 0;
+    color: #D40000;
+    background: #FFD9E6;
+    font-size: 26px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Định dạng chung cho các khổ thơ */
+.poem {
+    margin: 0;
+    text-align: center;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+/* Khổ thơ thứ nhất và thứ ba */
+.first,
+.third {
+    color: #0033CC;
+}
+
+/* Khổ thơ thứ hai */
+.second {
+    color: #D40000;
+}
+
+/* Đường kẻ phân cách */
+hr {
+    width: 55%;
+    margin: 16px auto;
+    border: 0;
+    border-top: 1px solid #0033CC;
+}
