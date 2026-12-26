@@ -1,7 +1,119 @@
-/* Căn trang và tạo bố cục nền cho toàn bộ trang */
-body {
-    margin: 0;
-    min-height: 100vh;
+* {
     box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 20px;
+    background: #fffaf5;
+    color: #3f3a35;
     font-family: Arial, sans-serif;
+    line-height: 1.75;
+}
+
+.trang-bai-viet {
+    width: min(100%, 1000px);
+    margin: 0 auto;
+}
+
+.bai-viet h1 {
+    margin: 0;
+    color: #E65100;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.tieu-de-bai {
+    margin-bottom: 24px;
+    color: #E65100;
+}
+
+.tieu-de-phu {
+    margin: 5px 0 0;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.bo-cuc-bai {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+    gap: 24px;
+}
+
+.cot-bai p {
+    margin: 0 0 16px;
+}
+
+.cot-bai p:first-of-type::first-letter {
+    float: left;
+    margin: 4px 7px 0 0;
+    color: #E65100;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 0.85;
+}
+
+.anh-bai-viet {
+    margin: 0;
+}
+
+.anh-bai-viet img {
+    display: block;
+    width: 100%;
+    min-height: 220px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.hop-phu {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border: 2px solid #2E7D32;
+    border-radius: 8px;
+    background: #f4fbf4;
+    font-family: Arial, sans-serif;
+}
+
+.hop-phu h2 {
+    margin: 0 0 10px;
+    color: #2E7D32;
+    font-size: 21px;
+    font-style: italic;
+}
+
+.hop-phu ul {
+    margin: 0;
+    padding-left: 22px;
+    columns: 2;
+    column-gap: 32px;
+}
+
+.hop-phu li {
+    margin: 0 0 5px;
+    break-inside: avoid;
+}
+
+@media (max-width: 680px) {
+    body {
+        padding: 28px 16px;
+    }
+
+    .bo-cuc-bai {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .anh-bai-viet img {
+        min-height: 0;
+        max-height: 340px;
+    }
+}
+
+@media (max-width: 440px) {
+    .hop-phu ul {
+        columns: 1;
+    }
 }
