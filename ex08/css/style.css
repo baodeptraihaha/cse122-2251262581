@@ -1,7 +1,152 @@
-/* Căn trang và tạo bố cục nền cho toàn bộ trang */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
-    min-height: 100vh;
-    box-sizing: border-box;
+    padding: 28px 16px;
+    background: #f4f6f8;
+    color: #333;
     font-family: Arial, sans-serif;
+    line-height: 1.55;
+}
+
+.trang-tin {
+    width: 1040px;
+    max-width: 100%;
+    margin: 0 auto;
+    background: #fff;
+    border-bottom: 3px solid #1668C1;
+}
+
+.dau-trang h1 {
+    margin: 0;
+    padding: 20px;
+    color: #1668C1;
+    font-size: 28px;
+    text-align: left;
+}
+
+.bo-cuc-chinh {
+    display: grid;
+    grid-template-columns: 210px minmax(0, 1fr);
+    border-top: 1px solid #dce6f2;
+}
+
+.menu-doc {
+    padding: 14px 0;
+    background: #f7fafd;
+    border-right: 1px solid #dce6f2;
+}
+
+.menu-doc h2 {
+    margin: 0;
+    padding: 7px 16px;
+    color: #1668C1;
+    font-size: 16px;
+}
+
+.menu-doc a {
+    display: block;
+    padding: 10px 16px;
+    color: #1668C1;
+    text-decoration: none;
+}
+
+.menu-doc a:hover,
+.menu-doc a:focus-visible {
+    background: #e7f1fc;
+    text-decoration: underline;
+}
+
+.noi-dung-chinh {
+    min-width: 0;
+    padding: 16px 20px;
+}
+
+.chuyen-muc {
+    margin-bottom: 24px;
+    scroll-margin-top: 12px;
+}
+
+.chuyen-muc h2 {
+    margin: 0 0 12px;
+    padding: 7px 12px;
+    border-radius: 3px;
+    background: #1668C1;
+    color: #fff;
+    font-size: 16px;
+}
+
+.bai-viet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 140px;
+    gap: 16px;
+    align-items: start;
+    padding: 0 0 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+.bai-viet h3 {
+    margin: 0 0 5px;
+    color: #1668C1;
+    font-size: 16px;
+}
+
+.bai-viet p {
+    margin: 0;
+}
+
+.bai-viet img {
+    display: block;
+    width: 140px;
+    height: 96px;
+    object-fit: cover;
+}
+
+.ve-dau-trang {
+    color: #1668C1;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    .bo-cuc-chinh {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-doc {
+        display: flex;
+        flex-wrap: wrap;
+        border-right: 0;
+        border-bottom: 1px solid #dce6f2;
+    }
+
+    .menu-doc a {
+        padding: 8px 12px;
+    }
+
+    .noi-dung-chinh {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .bai-viet {
+        grid-template-columns: minmax(0, 1fr) 100px;
+        gap: 10px;
+    }
+
+    .bai-viet img {
+        width: 100px;
+        height: 76px;
+    }
 }
