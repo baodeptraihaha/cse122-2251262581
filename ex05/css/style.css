@@ -1,7 +1,78 @@
-/* Căn trang và tạo bố cục nền cho toàn bộ trang */
 body {
     margin: 0;
     min-height: 100vh;
-    box-sizing: border-box;
     font-family: Arial, sans-serif;
+    color: #222;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.flower-company {
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+.flower-company h1 {
+    margin: 0 0 22px;
+    color: #C2185B;
+    font-size: 26px;
+    text-align: center;
+}
+
+.company-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.flower-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.company-info h2 {
+    display: inline-block;
+    margin: 0;
+    padding: 4px 10px;
+    background: #FFC0CB;
+    color: #000;
+    font-size: 16px;
+}
+
+.company-info ul {
+    margin: 8px 0 18px;
+    padding-left: 28px;
+    line-height: 1.9;
+}
+
+.introduction-list {
+    list-style-type: square;
+}
+
+.contact-list {
+    list-style-type: circle;
+}
+
+.copyright {
+    display: block;
+    margin-top: 20px;
+    color: #0000EE;
+    text-align: center;
+    text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+    .company-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .flower-image img {
+        width: min(220px, 100%);
+        margin: 0 auto;
+    }
 }
