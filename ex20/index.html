@@ -3,12 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài 20</title>
+    <title>CSS3 Filter &amp; Transform – Special For You</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main>
-        <h1>BÀI 20</h1>
+    <main class="trinh-dien">
+        <h1>CSS3 Filter &amp; Transform</h1>
+        <section class="khung-anh" aria-label="Trình diễn hiệu ứng ảnh hoa hồng">
+            <img id="anh-hoa" src="images/hoahong.gif" alt="Bó hoa hồng đỏ">
+            <p class="loi-chuc">Special For You</p>
+        </section>
+        <nav class="thanh-nut" aria-label="Chọn hiệu ứng ảnh">
+            <button type="button" class="nut-hieu-ung is-active" data-effect="gray" aria-pressed="true">Gray</button>
+            <button type="button" class="nut-hieu-ung" data-effect="xray" aria-pressed="false">Xray</button>
+            <button type="button" class="nut-hieu-ung" data-effect="invert" aria-pressed="false">Invert</button>
+            <button type="button" class="nut-hieu-ung" data-effect="flip-h" aria-pressed="false">Flip H</button>
+            <button type="button" class="nut-hieu-ung" data-effect="flip-v" aria-pressed="false">Flip V</button>
+            <button type="button" class="nut-hieu-ung" data-effect="glow" aria-pressed="false">Glow</button>
+            <button type="button" class="nut-hieu-ung" data-effect="shadow" aria-pressed="false">Shadow</button>
+            <button type="button" class="nut-hieu-ung" data-effect="bold-shadow" aria-pressed="false">Bold Shadow</button>
+            <button type="button" class="nut-hieu-ung" data-effect="drop-shadow" aria-pressed="false">DropShadow</button>
+            <button type="button" class="nut-hieu-ung" data-effect="blur" aria-pressed="false">Blur</button>
+            <button type="button" class="nut-hieu-ung" data-effect="wave" aria-pressed="false">Wave</button>
+            <button type="button" class="nut-hieu-ung" data-effect="mask" aria-pressed="false">Mask</button>
+            <button type="button" class="nut-hieu-ung" data-effect="alpha" aria-pressed="false">Alpha</button>
+        </nav>
     </main>
+    <svg class="bo-loc-svg" aria-hidden="true" focusable="false">
+        <filter id="song" x="-15%" y="-15%" width="130%" height="130%">
+            <feTurbulence type="turbulence" baseFrequency="0.018 0.045" numOctaves="2" seed="4" result="song-nuoc" />
+            <feDisplacementMap in="SourceGraphic" in2="song-nuoc" scale="9" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+    <script>
+        const anhHoa = document.querySelector('#anh-hoa');
+        const nutHieuUng = document.querySelectorAll('.nut-hieu-ung');
+        const hieuUng = {
+            gray: 'grayscale(1)',
+            xray: 'invert(1) grayscale(1)',
+            invert: 'invert(1)',
+            'flip-h': 'none',
+            'flip-v': 'none',
+            glow: 'drop-shadow(0 0 14px #ffd700)',
+            shadow: 'drop-shadow(4px 6px 5px rgba(0, 0, 0, 0.55))',
+            'bold-shadow': 'drop-shadow(8px 10px 2px rgba(0, 0, 0, 0.7))',
+            'drop-shadow': 'drop-shadow(12px 14px 8px rgba(0, 0, 0, 0.5))',
+            blur: 'blur(3px)',
+            wave: 'url(#song)',
+            mask: 'contrast(1.8) brightness(0.85)',
+            alpha: 'opacity(0.4)'
+        };
+
+        nutHieuUng.forEach((nut) => {
+            nut.addEventListener('click', () => {
+                const effect = nut.dataset.effect;
+                anhHoa.style.filter = hieuUng[effect];
+                anhHoa.style.transform = effect === 'flip-h'
+                    ? 'scaleX(-1)'
+                    : effect === 'flip-v' ? 'scaleY(-1)' : effect === 'wave' ? 'skewX(6deg)' : 'none';
+
+                nutHieuUng.forEach((item) => {
+                    const selected = item === nut;
+                    item.classList.toggle('is-active', selected);
+                    item.setAttribute('aria-pressed', String(selected));
+                });
+            });
+        });
+    </script>
 </body>
 </html>

@@ -1,7 +1,121 @@
-/* Căn trang và tạo bố cục nền cho toàn bộ trang */
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
-    box-sizing: border-box;
+    padding: 36px 20px;
+    color: #f5f5f5;
+    background: #11171b;
     font-family: Arial, sans-serif;
+}
+
+.trinh-dien {
+    width: min(900px, 100%);
+    margin: 0 auto;
+}
+
+.trinh-dien h1 {
+    margin: 0 0 20px;
+    color: #e8c75a;
+    text-align: center;
+    font-size: clamp(24px, 4vw, 34px);
+}
+
+.khung-anh {
+    display: flex;
+    min-height: 430px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 26px;
+    overflow: hidden;
+    border: 1px solid #303a40;
+    border-radius: 12px;
+    background: #1c2226;
+}
+
+#anh-hoa {
+    display: block;
+    width: min(100%, 540px);
+    max-height: 390px;
+    object-fit: contain;
+    border-radius: 6px;
+    filter: grayscale(1);
+    transition: filter 450ms ease, transform 450ms ease;
+}
+
+.loi-chuc {
+    margin: 0;
+    background: linear-gradient(110deg, #8f6814 0%, #ffe897 24%, #c9a227 48%, #fff3b0 68%, #9b7117 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(26px, 5vw, 42px);
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(255, 215, 0, 0.14);
+}
+
+.thanh-nut {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.nut-hieu-ung {
+    min-width: 86px;
+    padding: 10px 14px;
+    border: 1px solid #465159;
+    border-radius: 7px;
+    color: #e6eaed;
+    background: #252e34;
+    font: inherit;
+    cursor: pointer;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.nut-hieu-ung:hover {
+    border-color: #0d6efd;
+    transform: translateY(-2px);
+}
+
+.nut-hieu-ung.is-active {
+    border-color: #0d6efd;
+    color: #fff;
+    background: #0d6efd;
+    box-shadow: 0 0 14px rgba(13, 110, 253, 0.4);
+}
+
+.nut-hieu-ung:focus-visible {
+    outline: 2px solid #9bc4ff;
+    outline-offset: 3px;
+}
+
+.bo-loc-svg {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    .khung-anh {
+        min-height: 340px;
+        padding: 18px;
+    }
+
+    .nut-hieu-ung {
+        flex: 1 1 30%;
+    }
 }
