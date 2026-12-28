@@ -3,12 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài 22</title>
+    <title>Chế độ Tối / Sáng</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main>
-        <h1>BÀI 22</h1>
+    <main class="ung-dung">
+        <header class="thanh-dau">
+            <div>
+                <p class="nhan-nho">GIAO DIỆN CÁ NHÂN HÓA</p>
+                <h1>Chế độ Tối / Sáng</h1>
+            </div>
+            <div class="cum-gat">
+                <span id="nhan-che-do">Chế độ sáng</span>
+                <button class="cong-gat" id="cong-gat" type="button" role="switch" aria-checked="false" aria-label="Bật chế độ tối"></button>
+            </div>
+        </header>
+
+        <section class="gioi-thieu" aria-labelledby="tieu-de-gioi-thieu">
+            <p class="nhan-nho">CSS CUSTOM PROPERTIES · JAVASCRIPT</p>
+            <h2 id="tieu-de-gioi-thieu">Một giao diện, hai sắc thái</h2>
+            <p>Chuyển đổi chủ đề để xem biến CSS cập nhật màu sắc trên toàn trang như thế nào.</p>
+        </section>
+
+        <section class="luoi-the" aria-label="Nguyên lý đổi giao diện">
+            <article class="the">
+                <span class="so-the">01</span>
+                <h3>Biến CSS</h3>
+                <p>Các màu giao diện được khai báo tập trung bằng custom properties trong <code>:root</code>. Thành phần sử dụng chung các biến như nền, chữ, thẻ và đường viền.</p>
+                <code class="doan-ma">background: var(--the);</code>
+            </article>
+            <article class="the">
+                <span class="so-the">02</span>
+                <h3>Chuyển đổi bằng JavaScript</h3>
+                <p>Khi nút gạt được bấm, JavaScript thêm hoặc bỏ lớp <code>.toi</code> trên <code>body</code>. Bộ biến màu của chủ đề tương ứng sẽ được áp dụng.</p>
+                <code class="doan-ma">body.classList.toggle('toi');</code>
+            </article>
+            <article class="the">
+                <span class="so-the">03</span>
+                <h3>Chuyển màu mượt</h3>
+                <p>Thuộc tính <code>transition</code> giúp nền, chữ, thẻ và viền đổi màu nhẹ nhàng khi chuyển giữa hai chủ đề.</p>
+                <code class="doan-ma">transition: 0.3s ease;</code>
+            </article>
+        </section>
+
+        <footer class="trang-thai" aria-live="polite">
+            <span class="cham-trang-thai" aria-hidden="true"></span>
+            <span>Trạng thái hiện tại: <strong id="trang-thai">Chế độ sáng</strong></span>
+        </footer>
     </main>
+    <script>
+        const nutGat = document.querySelector('#cong-gat');
+        const nhanCheDo = document.querySelector('#nhan-che-do');
+        const trangThai = document.querySelector('#trang-thai');
+
+        function capNhatCheDo(laToi) {
+            document.body.classList.toggle('toi', laToi);
+            nutGat.setAttribute('aria-checked', String(laToi));
+            nutGat.setAttribute('aria-label', laToi ? 'Tắt chế độ tối' : 'Bật chế độ tối');
+            const tenCheDo = laToi ? 'Chế độ tối' : 'Chế độ sáng';
+            nhanCheDo.textContent = tenCheDo;
+            trangThai.textContent = tenCheDo;
+        }
+
+        nutGat.addEventListener('click', () => {
+            capNhatCheDo(!document.body.classList.contains('toi'));
+        });
+    </script>
 </body>
 </html>
