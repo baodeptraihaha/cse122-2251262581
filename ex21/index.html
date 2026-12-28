@@ -3,12 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bài 21</title>
+    <title>Hệ thống bài tập Lập trình Web</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main>
-        <h1>BÀI 21</h1>
-    </main>
+    <div class="khung-4-vung">
+        <header class="banner">
+            <img class="logo" src="images/LogoTT.svg" alt="Logo Trung tâm">
+            <h1>Hệ thống bài tập Lập trình Web</h1>
+        </header>
+
+        <nav class="menu-doc" aria-label="Danh mục bài học">
+            <h2>Danh mục</h2>
+            <a href="#html">Ngôn ngữ HTML</a>
+            <a href="#javascript">Ngôn ngữ JavaScript</a>
+            <a href="#doi-tuong">Các đối tượng trong JavaScript</a>
+            <a href="#css">CSS và bố cục hiện đại</a>
+        </nav>
+
+        <main class="noi-dung-chinh">
+            <h2 id="html">Bài tập HTML cơ bản</h2>
+            <nav class="hop-vang" aria-label="Bài tập chuỗi">
+                <a href="#dao-chuoi">Đảo chuỗi</a>
+                <a href="#phan-tich">Phân tích chuỗi</a>
+                <a href="#tim-thay">Tìm và thay thế</a>
+            </nav>
+            <section class="khung-nd" aria-live="polite">
+                <h3 id="dao-chuoi">Thực hành HTML và JavaScript</h3>
+                <p>Chọn một chủ đề trong menu để khám phá các bài tập Lập trình Web.</p>
+                <div class="chu-de" id="phan-tich">
+                    <h3>Ngôn ngữ JavaScript</h3>
+                    <p>Tìm hiểu cú pháp, biến, hàm và cách xử lý dữ liệu trên trang web.</p>
+                </div>
+                <div class="chu-de" id="tim-thay">
+                    <h3 id="doi-tuong">Các đối tượng trong JavaScript</h3>
+                    <p>Thực hành làm việc với chuỗi, mảng và các đối tượng thường dùng.</p>
+                </div>
+                <div class="chu-de" id="css">
+                    <h3>CSS và bố cục hiện đại</h3>
+                    <p>Khám phá CSS Grid, Flexbox, responsive và các hiệu ứng CSS3.</p>
+                </div>
+            </section>
+        </main>
+
+        <aside class="quang-cao" aria-label="Quảng cáo">
+            <img src="images/Qcao01.svg" alt="Khám phá bài tập lập trình web">
+            <img src="images/Qcao02.svg" alt="Học web từng bước">
+        </aside>
+    </div>
 </body>
 </html>

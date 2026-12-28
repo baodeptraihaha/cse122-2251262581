@@ -1,7 +1,209 @@
-/* Căn trang và tạo bố cục nền cho toàn bộ trang */
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
-    box-sizing: border-box;
+    padding: 22px;
+    color: #252525;
+    background: #f3f4f6;
     font-family: Arial, sans-serif;
+}
+
+.khung-4-vung {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) 160px;
+    grid-template-areas: "banner banner banner" "menu main qc";
+    gap: 18px;
+    width: min(1180px, 100%);
+    min-height: calc(100vh - 44px);
+    margin: 0 auto;
+}
+
+.banner {
+    grid-area: banner;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 112px;
+    padding: 18px 24px;
+    border-radius: 10px;
+    color: #fff;
+    background-color: #C62828;
+    background-image: linear-gradient(90deg, rgba(198, 40, 40, 0.94), rgba(142, 0, 0, 0.82)), url("../images/Nen_banner.svg");
+    background-position: center;
+    background-size: cover;
+}
+
+.logo {
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+}
+
+.banner h1 {
+    margin: 0;
+    font-size: clamp(22px, 3.5vw, 34px);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.menu-doc {
+    grid-area: menu;
+    align-self: stretch;
+    overflow: hidden;
+    border-radius: 10px;
+    color: #fff;
+    background: linear-gradient(155deg, #C62828, #8E0000);
+}
+
+.menu-doc h2 {
+    margin: 0;
+    padding: 18px 16px 14px;
+    font-size: 19px;
+}
+
+.menu-doc a {
+    display: block;
+    padding: 14px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color 180ms ease, padding-left 180ms ease;
+}
+
+.menu-doc a:hover,
+.menu-doc a:focus-visible {
+    padding-left: 21px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.noi-dung-chinh {
+    grid-area: main;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e1e4e8;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(30, 40, 50, 0.06);
+}
+
+.noi-dung-chinh > h2 {
+    margin: 0 0 18px;
+    color: #8E0000;
+    font-size: 25px;
+}
+
+.hop-vang {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #FFE082;
+}
+
+.hop-vang a {
+    padding: 9px 12px;
+    border-radius: 6px;
+    color: #513b00;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.hop-vang a:hover,
+.hop-vang a:focus-visible {
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.khung-nd {
+    padding: 20px;
+    border: 1px solid #e3e6e9;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.khung-nd h3 {
+    margin: 0 0 8px;
+    color: #9b2020;
+}
+
+.khung-nd p {
+    margin: 0 0 18px;
+    color: #50565b;
+    line-height: 1.6;
+}
+
+.chu-de {
+    padding-top: 14px;
+    border-top: 1px solid #eceff1;
+}
+
+.quang-cao {
+    grid-area: qc;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.quang-cao img {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: 220px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(30, 40, 50, 0.13);
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 12px;
+    }
+
+    .khung-4-vung {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "banner" "menu" "main" "qc";
+        gap: 12px;
+        min-height: auto;
+    }
+
+    .banner {
+        min-height: 92px;
+        padding: 14px;
+    }
+
+    .logo {
+        width: 56px;
+        height: 56px;
+        flex-basis: 56px;
+    }
+
+    .menu-doc {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .menu-doc h2 {
+        flex: 0 0 100%;
+    }
+
+    .menu-doc a {
+        flex: 1 1 180px;
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .quang-cao {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .quang-cao img {
+        width: min(160px, calc(50% - 7px));
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+    }
 }

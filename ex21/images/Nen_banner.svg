@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Họa tiết nền công nghệ">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7770" stop-opacity=".45"/><stop offset="1" stop-color="#5c0000" stop-opacity=".25"/></linearGradient>
+    <pattern id="p" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M0 36h24l12-18 12 36 12-18h12" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><circle cx="36" cy="36" r="4" fill="#ffe082" fill-opacity=".55"/></pattern>
+  </defs>
+  <rect width="1200" height="300" fill="url(#g)"/><rect width="1200" height="300" fill="url(#p)"/>
+</svg>
